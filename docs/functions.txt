@@ -7,7 +7,7 @@ tgfserver.get_all_configs:
 
 	Returns
 		TABLE
-			afte_date TEXT
+			afte_date DATE
 				The date after which the config info is valid.
 			scint_name TEXT
 				The name of the scintillator.
@@ -27,9 +27,9 @@ tgfserver.get_all_deployments:
 
 	Returns
 		TABLE
-			start_date TIMESTAMPTZ
+			start_date DATE
 				The date at which the deployment begins (inclusive).
-			end_date TIMESTAMPTZ
+			end_date DATE
 				The date at which the deployment ends (inclusive).
 			location TEXT
 				The location of the deployment.
@@ -68,12 +68,12 @@ tgfserver.get_config:
 	Parameters
 		name TEXT
 			The name of the instrument to get the config info for.
-		target_date TIMESTAMPTZ
+		target_date DATE
 			The date to get the config info for.
 
 	Returns
 		TABLE
-			afte_date TEXT
+			afte_date DATE
 				The date after which the config info is valid.
 			scint_name TEXT
 				The name of the scintillator.
@@ -97,14 +97,14 @@ tgfserver.get_deployment:
 	Parameters
 		name TEXT
 			The name of the instrument to get the deployment for.
-		target_date TIMESTAMPTZ
+		target_date DATE
 			The date to get the deployment for.
 
 	Returns
 		TABLE
-			start_date TIMESTAMPTZ
+			start_date DATE
 				The date at which the deployment begins (inclusive).
-			end_date TIMESTAMPTZ
+			end_date DATE
 				The date at which the deployment ends (inclusive).
 			location TEXT
 				The location of the deployment.
@@ -129,7 +129,7 @@ tgfserver.get_deployment_id:
 	Parameters
 		name TEXT
 			The name of the instrument to get the deployment id for.
-		target_date TIMESTAMPTZ
+		target_date DATE
 			The date to get the deployment id for.
 
 	Returns
@@ -195,14 +195,14 @@ tgfserver.get_missing_weather_dates:
 	Parameters
 		instrument TEXT
 			The name of the instrument that missing weather dates will be listed for.
-		start_date TIMESTAMPTZ
+		start_date DATE
 			The beginning of the range on which missing dates will be checked for.
-		end_date TIMESTAMPTZ
+		end_date DATE
 			The end of the range on which missing dates will be checked for.
 
 	Returns
 		TABLE
-			missing_date TIMESTAMPTZ
+			missing_date DATE
 				The missing weather info date.
 
 tgfserver.get_scint_id:
@@ -234,7 +234,7 @@ tgfserver.get_weather:
 	Parameters:
 		instrument TEXT
 			The name of the instrument to return weather info for.
-		target_date TIMESTAMPTZ
+		target_date DATE
 			The date that weather info will be retrieved for.
 
 	Returns

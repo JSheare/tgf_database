@@ -4,7 +4,7 @@ tgfserver.insert_into_configurations:
 	Parameters
 		new_instrument TEXT
 			The name of the instrument.
-		new_after_date TIMESTAMPTZ
+		new_after_date DATE
 			The date after which the new configuration is valid.
 		new_scint_name TEXT
 			The name of the scintillator.
@@ -21,10 +21,10 @@ tgfserver.insert_into_deployments:
 		new_instrument TEXT
 			The name of the instrument corresponding to the new deployment. If a combination of this name and new_start_date already exists in the table, the
 			other parameters will simply be updated into it.
-		start_date TIMESTAMPTZ
+		new_start_date DATE
 			The date at which the new deployment begins (inclusive). If a combination of this and new_instrument already exists in the table, the other parameters
 			will simply be updated into it.
-		new_end_date TIMESTAMPTZ
+		new_end_date DATE
 			The date at which the new deployment ends (inclusive).
 		new_location TEXT
 			The location of the new deployment.
